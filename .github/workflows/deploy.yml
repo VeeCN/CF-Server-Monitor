@@ -54,6 +54,7 @@ jobs:
           main = "src/index.js"
           compatibility_date = "2024-12-01"
           compatibility_flags = ["nodejs_compat"]
+          workers_dev = true
 
           # 定时任务配置（UTC）
           # - 每分钟：执行离线节点检测
@@ -78,6 +79,11 @@ jobs:
           [[migrations]]
           tag = "v1"
           new_sqlite_classes = ["MetricsBroadcaster"]
+
+          # 自定义域名（CN 直连；workers.dev 在部分网络被 DNS 污染）
+          [[routes]]
+          pattern = "monitor.vvme.dpdns.org"
+          custom_domain = true
 
           [vars]
           API_SECRET = "SECRET_PLACEHOLDER"
